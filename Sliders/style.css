@@ -1,0 +1,126 @@
+:root {
+    --color-primary: #21b17c;
+    --color-border: #ccc;
+    --color-border-hover: #999;
+    --color-text: #333;
+    --color-muted: #aaa;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 2rem;
+}
+
+.slider-wrapper {
+    max-width: 400px;
+}
+
+.slider {
+    position: relative;
+    margin: 1rem 0;
+}
+
+.markers {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    translate: 0 -50%;
+    display: flex;
+}
+
+.marker {
+    position: absolute;
+    top: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    translate: -50% 0;
+    background-color: rgb(255 255 255 / 12%);
+    transition: 0.3s;
+}
+
+.marker.active {
+    background-color: var(--color-primary);
+}
+
+.numeric-input-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.numeric-input {
+    width: 58px;
+    height: 28px;
+    border-radius: 4px;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    color: inherit;
+    padding: 0 24px 0 10px;
+    transition: 0.3s;
+}
+
+.numeric-input::placeholder {
+    color: var(--color-muted);
+}
+
+.numeric-input:hover,
+.numeric-input:focus {
+    border-color: var(--color-border-hover);
+    outline: none;
+}
+
+.numeric-input-suffix {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    translate: 0 -50%;
+}
+
+/* Range input */
+input[type="range"] {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 6px;
+    min-height: 6px;
+    translate: 0 -5px;
+}
+
+input[type="range"],
+input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    position: relative;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #111111;
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 0 0 3px transparent;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 0 3px rgb(33 177 124 / 16%);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+    box-shadow: 0 0 0 5px rgb(33 177 124 / 16%);
+}
+
+/* Progress bar */
+.bar {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 6px;
+    background: var(--color-primary);
+    border-radius: 3px;
+    translate: 0 -50%;
+    z-index: 1;
+}
